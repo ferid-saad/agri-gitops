@@ -1,0 +1,60 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: agri
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-agri123}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agri"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  auth-service:
+    build: ../../agri-auth-service
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: agri
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-agri123}
+      DB_NAME: auth_db
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  irrigation-service:
+    build: ../../agri-irrigation-service
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: agri
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-agri123}
+      DB_NAME: irrigation_db
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  reporting-service:
+    build: ../../agri-reporting-service
+    environment:
+      IRRIGATION_URL: http://irrigation-service:3001
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me}
+    depends_on:
+      - irrigation-service
+
+  frontend:
+    build: ../../agri-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - auth-service
+      - irrigation-service
+      - reporting-service
+
+volumes:
+  pgdata:
