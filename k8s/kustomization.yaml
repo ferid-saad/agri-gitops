@@ -1,0 +1,25 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: agri-semestre
+resources:
+  - 00-namespace.yaml
+  - 10-configmap.yaml
+  - 11-secret.yaml
+  - 20-postgres.yaml
+  - 30-auth-service.yaml
+  - 31-irrigation-service.yaml
+  - 32-reporting-service.yaml
+  - 33-frontend.yaml
+  - 40-ingress.yaml
+# Version (tag = SHA du commit) de chaque image publiée par la CI.
+# Le script set-image-tags.ps1 remplit ces valeurs ; ArgoCD déploiera
+# chaque changement de tag commité dans ce fichier.
+images:
+  - name: ghcr.io/ferid-saad/agri-auth-service
+    newTag: f611e47581483225a1489c3202395bc2533c8098
+  - name: ghcr.io/ferid-saad/agri-irrigation-service
+    newTag: e30ee61b9e492ef567b06aba00bff21dbe0ca367
+  - name: ghcr.io/ferid-saad/agri-reporting-service
+    newTag: 74dbac33bcf60862fb765621b19d1d6e0fc34816
+  - name: ghcr.io/ferid-saad/agri-frontend
+    newTag: 15d648a019e50af2eacd3ac849bb76845afe72aa
