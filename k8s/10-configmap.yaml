@@ -1,0 +1,26 @@
+# Configuration NON sensible, partagée par les services.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agri-config
+  labels:
+    app.kubernetes.io/part-of: agri-semestre
+data:
+  DB_HOST: postgres            # nom DNS du Service de PostgreSQL
+  DB_PORT: "5432"
+  DB_USER: agri
+  IRRIGATION_URL: http://irrigation-service:3001   # appelé par reporting-service
+---
+# Script exécuté une seule fois, au premier démarrage de PostgreSQL
+# (une base de données par service).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-init
+  labels:
+    app.kubernetes.io/part-of: agri-semestre
+data:
+  init-db.sql: |
+    CREATE DATABASE auth_db;
+    CREATE DATABASE irrigation_db;
+    CREATE DATABASE reporting_db;

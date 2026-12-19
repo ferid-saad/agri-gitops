@@ -1,0 +1,20 @@
+# Seul le frontend est exposé à l'extérieur, via Traefik (inclus dans k3s).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: agri-ingress
+  labels:
+    app.kubernetes.io/part-of: agri-semestre
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: agri-semestre.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend
+                port:
+                  number: 80

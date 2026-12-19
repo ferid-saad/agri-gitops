@@ -1,0 +1,65 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  labels:
+    app: frontend
+    app.kubernetes.io/part-of: agri-semestre
+spec:
+  selector:
+    app: frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  labels:
+    app: frontend
+    app.kubernetes.io/part-of: agri-semestre
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+        app.kubernetes.io/part-of: agri-semestre
+    spec:
+      containers:
+        - name: frontend
+          image: ghcr.io/ferid-saad/agri-frontend
+          ports:
+            - containerPort: 80
+          env:
+            # Nginx redirige /api/... vers les Services (même namespace)
+            - name: AUTH_UPSTREAM
+              value: http://auth-service:3000
+            - name: IRRIGATION_UPSTREAM
+              value: http://irrigation-service:3001
+            - name: REPORTING_UPSTREAM
+              value: http://reporting-service:3002
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 20m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
