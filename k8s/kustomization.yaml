@@ -16,7 +16,7 @@ resources:
 # chaque changement de tag commité dans ce fichier.
 images:
   - name: ghcr.io/ferid-saad/agri-auth-service
-    newTag: a825453791a6382ceae51959be3ee1c3d14c2416
+    newTag: 9b3a5c4fa37bc042f4c15aab448897139ed2ffe6
   - name: ghcr.io/ferid-saad/agri-irrigation-service
     newTag: e30ee61b9e492ef567b06aba00bff21dbe0ca367
   - name: ghcr.io/ferid-saad/agri-reporting-service
