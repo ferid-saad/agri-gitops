@@ -20,6 +20,6 @@ images:
   - name: ghcr.io/ferid-saad/agri-irrigation-service
     newTag: e30ee61b9e492ef567b06aba00bff21dbe0ca367
   - name: ghcr.io/ferid-saad/agri-reporting-service
-    newTag: 74dbac33bcf60862fb765621b19d1d6e0fc34816
+    newTag: a5089100928240f01cfb72a287ae9c60460885e1
   - name: ghcr.io/ferid-saad/agri-frontend
     newTag: 76f3a2c9321c599f63c149e894d938a2787d1f98
