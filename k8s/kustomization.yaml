@@ -23,3 +23,23 @@ images:
     newTag: 74dbac33bcf60862fb765621b19d1d6e0fc34816
   - name: ghcr.io/ferid-saad/agri-frontend
     newTag: 15d648a019e50af2eacd3ac849bb76845afe72aa
+patches:
+  - target:
+      kind: Deployment
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/readinessProbe/timeoutSeconds
+        value: 3
+      - op: add
+        path: /spec/template/spec/containers/0/livenessProbe/timeoutSeconds
+        value: 3
+  - target:
+      kind: StatefulSet
+      name: postgres
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/readinessProbe/timeoutSeconds
+        value: 5
+      - op: add
+        path: /spec/template/spec/containers/0/livenessProbe/timeoutSeconds
+        value: 5
