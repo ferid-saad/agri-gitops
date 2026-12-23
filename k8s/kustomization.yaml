@@ -22,4 +22,4 @@ images:
   - name: ghcr.io/ferid-saad/agri-reporting-service
     newTag: a5089100928240f01cfb72a287ae9c60460885e1
   - name: ghcr.io/ferid-saad/agri-frontend
-    newTag: 76f3a2c9321c599f63c149e894d938a2787d1f98
+    newTag: fd746ef8f5c55050425e6fcd81c54e103ea2d5b1
