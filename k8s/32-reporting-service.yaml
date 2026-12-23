@@ -27,6 +27,9 @@ spec:
       app: reporting-service
   template:
     metadata:
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: /metrics
       labels:
         app: reporting-service
         app.kubernetes.io/part-of: agri-semestre
